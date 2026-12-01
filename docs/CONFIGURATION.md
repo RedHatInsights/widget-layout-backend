@@ -138,6 +138,8 @@ This ensures each widget has a unique identifier even when multiple widgets come
 **Field Descriptions**:
 - `name`: Unique identifier for the template
 - `displayName`: Human-readable name
+- `frontendRef`: (Optional string) Name of the Frontend resource that defines the template, set by frontend-operator
+- `i18nKey`: (Optional string) Translation key prefix for `displayName`, set by frontend-operator when the environment enables locales
 - `templateConfig`: Responsive layout configuration
   - `sm`, `md`, `lg`, `xl`: Breakpoint-specific widget layouts
   - `w`, `h`: Widget width and height
@@ -180,6 +182,8 @@ This ensures each widget has a unique identifier even when multiple widgets come
 - `module`: Module federation module name
 - `importName`: (Optional) Specific import name
 - `featureFlag`: (Optional) Feature flag for conditional loading
+- `frontendRef`: (Optional string) Name of the Frontend resource that defines the widget, set by frontend-operator
+- `i18nKey`: (Optional string) Translation key prefix for `title` and `headerLink.title`, set by frontend-operator when the environment enables locales
 - `config`: Widget configuration
   - `title`: Widget display title
   - `icon`: Widget icon identifier

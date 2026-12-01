@@ -611,7 +611,10 @@ Complete dashboard template with metadata and configuration.
 ```
 
 ### BaseWidgetDashboardTemplate
-Base template definition without user-specific metadata.
+Base template definition without user-specific metadata. Both base template GET endpoints return these optional string fields when configured:
+
+- `frontendRef`: Name of the Frontend resource that defines the template.
+- `i18nKey`: Translation key prefix. Clients look up `<i18nKey>.displayName` in the frontend-operator messages catalog.
 
 ```json
 {
@@ -622,7 +625,10 @@ Base template definition without user-specific metadata.
 ```
 
 ### WidgetModuleFederationMetadata
-Metadata for widget module federation and configuration.
+Metadata for widget module federation and configuration. Widget mappings include these optional string fields when configured:
+
+- `frontendRef`: Name of the Frontend resource that defines the widget.
+- `i18nKey`: Translation key prefix. Clients look up `<i18nKey>.title` and `<i18nKey>.headerLink.title` in the frontend-operator messages catalog.
 
 ```json
 {
