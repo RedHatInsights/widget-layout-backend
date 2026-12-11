@@ -1,5 +1,5 @@
 # Build stage
-FROM registry.access.redhat.com/hi/nodejs:22-builder@sha256:cc41a3911abf733582755bee0b7052d0f8f96918fccbb2815061b9962fedf1b4 AS builder
+FROM registry.access.redhat.com/hi/nodejs:22-builder@sha256:fdc8cb3f5e7eb8c7ebab1f24c0aac623c2db87f049084c31474d9d2f3cf79e27 AS builder
 
 USER 0
 
@@ -19,7 +19,7 @@ RUN npm ci && \
     npm cache clean --force
 
 # Production stage
-FROM registry.access.redhat.com/hi/nodejs:22@sha256:0e705a1606e48eb331d40d98b4b2604d04015b75e3acf94e995be0ab5d011eaf
+FROM registry.access.redhat.com/hi/nodejs:22@sha256:44f7681f6663049af56bdad3de431164c6ef0ce0c3cdee392fda1da78072b733
 
 WORKDIR /app
 
