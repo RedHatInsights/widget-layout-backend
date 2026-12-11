@@ -782,6 +782,18 @@ components:
           description: The display name of the base widget dashboard template
           x-oapi-codegen-extra-tags:
             yaml: "displayName"
+        frontendRef:
+          type: string
+          description: Name of the Frontend resource that defines this template. Set by frontend-operator.
+          x-oapi-codegen-extra-tags:
+            yaml: "frontendRef,omitempty"
+        i18nKey:
+          type: string
+          description: >-
+            Runtime translation key prefix, set by frontend-operator when the environment enables locales.
+            Clients look up `<i18nKey>.displayName` in the FEO messages catalog.
+          x-oapi-codegen-extra-tags:
+            yaml: "i18nKey,omitempty"
         templateConfig:
           allOf:
             - $ref: '#/components/schemas/DashboardTemplateConfig'
@@ -891,6 +903,14 @@ components:
         featureFlag:
           type: string
           description: The feature flag associated with the widget module federation
+        frontendRef:
+          type: string
+          description: Name of the Frontend resource that defines this widget. Set by frontend-operator.
+        i18nKey:
+          type: string
+          description: >-
+            Runtime translation key prefix, set by frontend-operator when the environment enables locales.
+            Clients look up `<i18nKey>.title` and `<i18nKey>.headerLink.title` in the FEO messages catalog.
         config:
           $ref: '#/components/schemas/WidgetConfiguration'
         defaults:
