@@ -36,7 +36,7 @@ func (Server) OperationName(w http.ResponseWriter, r *http.Request, params ...) 
 
 Rules:
 - Set `Content-Type` header before writing status
-- Extract identity at the start (except public endpoints like `/widget-mapping`)
+- Extract identity at the start when the handler needs it. Handlers like `/widget-mapping` can skip extraction, but the middleware still requires the `x-rh-identity` header.
 - Service functions return `(response, statusCode, error)` - use the status they provide
 - Log errors with `logrus.Errorf` before writing response
 - Use `_` for encoder errors on error paths (already writing error response)

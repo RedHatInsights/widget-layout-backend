@@ -54,7 +54,7 @@ These registries are populated by `init()` functions in `pkg/service/BaseLayoutT
 6. **Service** (`pkg/service/`) executes business logic, interacts with GORM DB and/or registries
 7. **Response** encoded as JSON with consistent error format
 
-Exception: `GET /widget-mapping` skips identity middleware - it's a public endpoint.
+Identity middleware runs on all API routes, including `GET /widget-mapping`, whose handler does not use the identity.
 
 ## Code Generation Pipeline
 

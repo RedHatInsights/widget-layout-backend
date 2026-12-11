@@ -63,7 +63,7 @@ _ = json.NewEncoder(w).Encode(api.ErrorResponse{Errors: []api.ErrorPayload{
 
 ### Identity Handling
 
-- All endpoints except `/widget-mapping` require `x-rh-identity` header
+- All API endpoints require the `x-rh-identity` header, including `/widget-mapping`, whose handler does not use the identity
 - `middlewares.InjectUserIdentity` decodes the header into context
 - `middlewares.GetUserIdentity(ctx)` retrieves identity (panics if missing)
 - Templates are scoped per user - always filter by user ID from identity

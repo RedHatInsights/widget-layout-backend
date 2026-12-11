@@ -8,7 +8,7 @@ The Widget Layout Backend provides a RESTful API for managing dashboard template
 
 ## Authentication
 
-All endpoints (except `/widget-mapping`) require a valid `x-rh-identity` header containing user identity information. For local development and testing, use the identity header generator:
+All API endpoints require a valid `x-rh-identity` header containing user identity information. This includes `/widget-mapping`, even though its handler does not use the identity. For local development and testing, use the identity header generator:
 
 ```bash
 make generate-identity
@@ -501,7 +501,8 @@ Get the mapping of all available widgets.
 **Request:**
 ```bash
 curl -X GET \
-  'http://localhost:8080/api/widget-layout/v1/widget-mapping'
+  'http://localhost:8080/api/widget-layout/v1/widget-mapping' \
+  -H 'x-rh-identity: eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9...'
 ```
 
 **Response (200 OK):**
@@ -677,7 +678,7 @@ The API implements user-based authorization where:
 1. **User Identity**: Extracted from `x-rh-identity` header
 2. **Template Ownership**: Users can only access their own dashboard templates
 3. **Base Templates**: Available to all authenticated users
-4. **Widget Mapping**: Available without authentication
+4. **Widget Mapping**: Requires a valid identity header but does not use the identity to filter the response
 
 ## Testing the API
 
